@@ -1,2 +1,170 @@
-const games=[{name:'Steal a Planets',type:'Collection · Adventure',theme:'space',description:'Race against cosmic guardians, collect Big Bangs and discover extraordinary planets.'},{name:'Throw a Bait For Animals',type:'Simulation · Collection',theme:'nature',description:'Explore new environments, discover animals and build your collection.'}];
-export default function Home(){return <><header><a className="brand" href="#"><img className="studioLogo" src="/logo.webp" alt="LostSky Studio"/><span>lostsky<span className="muted">studio.</span></span></a><nav><a href="#games">Games</a><a href="#about">About</a><a href="#careers">Careers</a></nav><a className="outline" href="https://discord.gg/aPaySZyw7M" target="_blank" rel="noopener noreferrer">Join Discord ↗</a></header><main><section className="hero"><div className="backdrop" aria-hidden="true">{Array.from({length:12},(_,i)=><div key={i} className={'tile '+(i%2?'nature':'space')}/>)}</div><div className="heroContent"><span className="kicker"><i/> INDEPENDENT ROBLOX STUDIO</span><h1>Good games.<br/>Great <em>adventures.</em></h1><p>We're LostSky Studio. A team of creators building imaginative Roblox experiences for players around the world.</p><div className="actions"><a className="button" href="#games">Explore our games ↗</a><a className="outline" href="#about">Meet the studio</a></div></div><div className="heroFoot"><span>BUILT FOR ROBLOX</span><span>01 — LOSTSKY STUDIO</span></div></section><div className="stats"><div><strong>02</strong><span>Games in development</span></div><div><strong>01</strong><span>Independent studio</span></div><div><strong>Roblox</strong><span>Our platform</span></div></div><section id="games" className="section"><div className="sectionHead"><div><span className="kicker">01 / OUR PORTFOLIO</span><h2>It's all about the games.</h2></div><p>Discover what our team is building next.</p></div><div className="gameGrid">{games.map((g,i)=><article key={g.name}><div className={'art '+g.theme}><span className="status">● IN DEVELOPMENT</span><span className="artLabel">{i===0?'STEAL A':'THROW A BAIT'}<b>{i===0?'PLANETS':'FOR ANIMALS'}</b></span><span className="artNote">Illustrative artwork</span></div><div className="details"><span className="kicker">{g.type}</span><h3>{g.name}</h3><p>{g.description}</p><span className="coming">Coming soon <span>↗</span></span></div></article>)}</div></section><section id="about" className="section about"><div><span className="kicker">02 / THE STUDIO</span><h2>Small team.<br/>Big ambitions.</h2></div><div><p>We bring together developers, artists and creative minds to build playful worlds with a focus on fun, quality and community.</p><div className="tags"><span>Development</span><span>3D Art</span><span>Animation</span><span>Game Design</span></div></div></section><section id="careers" className="section"><span className="kicker">03 / JOIN US</span><h2>Build something with us.</h2><p>We're interested in meeting passionate Roblox creators. Connect with our team through our Discord community.</p><details><summary>What roles are part of the studio?</summary><p>Scripting, modeling, animation and graphic design.</p></details><details><summary>Where can I play your games?</summary><p>Our games are in development. Official release links will be published here.</p></details></section><section id="contact" className="contact"><span className="kicker">LET'S CREATE</span><h2>See you in the next world.</h2><p>Join our Roblox community and connect with our team on Discord.</p><div className="actions"><a className="button" href="https://www.roblox.com/share/g/771406174" target="_blank" rel="noopener noreferrer">Roblox community ↗</a><a className="outline" href="https://discord.gg/aPaySZyw7M" target="_blank" rel="noopener noreferrer">Join Discord ↗</a></div></section></main><footer><a className="brand" href="#">✦ lostsky<span className="muted">studio.</span></a><span>© 2026 LostSky Studio</span><div className="actions"><a href="https://www.roblox.com/share/g/771406174">Roblox</a><a href="https://discord.gg/aPaySZyw7M">Discord</a></div></footer></>}
+import Submission from "./Submission";
+import { ArrowUpRight, ArrowRight, ChevronDown, Plus } from "lucide-react";
+const discord = "https://discord.gg/aPaySZyw7M";
+const group = "https://www.roblox.com/share/g/771406174";
+const games = [
+  [
+    "Steal a Planets",
+    "Outrun cosmic guardians and collect rare planets as you travel through space.",
+  ],
+  [
+    "Throw a Bait For Animals",
+    "Try different bait and explore new habitats to discover elusive animals.",
+  ],
+];
+function Brand() {
+  return (
+    <a href="#home" className="brand">
+      <img src="/logo.png" alt="LostSky Studio" />
+    </a>
+  );
+}
+export default function Home() {
+  return (
+    <div id="home">
+      <header>
+        <div className="wrap bar">
+          <Brand />
+          <nav>
+            <a href="#games">Games</a>
+            <a href="#studio">Studio</a>
+            <a href="#pitch">Submit a game</a>
+            <a href="#careers">Careers</a>
+          </nav>
+          <a className="btn outline" href={discord}>
+            Join Discord <ArrowUpRight />
+          </a>
+        </div>
+      </header>
+      <main>
+        <section className="hero">
+          <div>
+            <h1>
+              We build worlds
+              <br />
+              worth returning to<span>.</span>
+            </h1>
+            <p>LostSky Studio builds, buys and invests in Roblox games.</p>
+            <div className="actions">
+              <a className="btn primary" href="#games">
+                View our games <ArrowRight />
+              </a>
+              <a className="btn outline" href="#pitch">
+                Submit a game
+              </a>
+            </div>
+          </div>
+          <a className="down" href="#games" aria-label="Scroll to games">
+            <ChevronDown />
+          </a>
+        </section>
+        <section className="wrap section" id="games">
+          <small>Portfolio</small>
+          <h2>
+            Our games<span>.</span>
+          </h2>
+          <div className="grid">
+            {games.map(([title, copy]) => (
+              <article key={title}>
+                <div className="art">
+                  <div className="missing">
+                    <strong>404</strong>Image not found
+                  </div>
+                  <div>In development</div>
+                </div>
+                <h3>{title}</h3>
+                <p>{copy}</p>
+                <details>
+                  <summary>
+                    Release information <Plus />
+                  </summary>
+                  <p>
+                    We haven’t announced a release date yet.{" "}
+                    <a href={group}>Follow us on Roblox ↗</a> for updates.
+                  </p>
+                </details>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section className="wrap section grid" id="studio">
+          <img
+            src="/studio.webp"
+            alt="LostSky Studio above a moonlit mountain range"
+          />
+          <div>
+            <small>The studio</small>
+            <h2>
+              About LostSky<span>.</span>
+            </h2>
+            <p>
+              We’re an independent Roblox studio. Our developers, artists and
+              animators work together from the first playable prototype through
+              launch and ongoing updates.
+            </p>
+            <h3>Original games</h3>
+            <p>
+              Our first two projects explore what makes a collection satisfying
+              to complete. In one, players race past guardians to steal planets.
+              In the other, they learn which bait attracts each animal.
+            </p>
+            <h3>Acquisitions and investment</h3>
+            <p>
+              We buy existing Roblox games and invest in teams that want to keep
+              building. If you’re ready to sell, we’d like to understand your
+              game and its community. If you’re looking for funding, tell us
+              what the investment would help you build.
+            </p>
+            <a className="text" href="#pitch">
+              Pitch your game <ArrowRight />
+            </a>
+          </div>
+        </section>
+        <section className="wrap section grid contact" id="pitch">
+          <div>
+            <small>Acquisitions & investment</small>
+            <h2>
+              Tell us about
+              <br />
+              your game<span>.</span>
+            </h2>
+            <p>
+              Share a playable link or demo if you have one. Tell us why players
+              come back and whether you’re interested in a sale or an
+              investment.
+            </p>
+            <p>
+              We’ll use your email to follow up about the project. Please leave
+              out passwords and private access codes.
+            </p>
+          </div>
+          <Submission />
+        </section>
+        <section className="wrap section grid contact" id="careers">
+          <div>
+            <small>Careers</small>
+            <h2>
+              Work with us<span>.</span>
+            </h2>
+            <p>
+              We’d like to meet people who build Roblox games, from Luau
+              developers and environment artists to animators and UI designers.
+            </p>
+            <p>
+              Share a portfolio or a link to a project you’re proud of. If it
+              was a team effort, tell us which parts you made. We’ll contact you
+              by email if there’s a fit.
+            </p>
+          </div>
+          <Submission career />
+        </section>
+      </main>
+      <footer className="wrap bar">
+        <Brand />
+        <div>© 2026 LostSky Studio</div>
+        <a href={group}>Roblox ↗</a>
+        <a href={discord}>Discord ↗</a>
+      </footer>
+    </div>
+  );
+}
